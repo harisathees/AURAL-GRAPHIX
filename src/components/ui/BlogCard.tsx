@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CompactBlogCard } from "./CompactBlogCard";
 import type { BlogPost } from "@/lib/types";
 
 const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -51,29 +52,5 @@ export function BlogCard({ post, layout = "compact", priority = false }: BlogCar
     );
   }
 
-  return (
-    <article className="card group h-full overflow-hidden">
-      <Link href={`/blog/${post.slug}`} className="flex h-full flex-col justify-between gap-5 p-5">
-        <div className="flex flex-col gap-3">
-          <p className="t-pretitle">{post.category}</p>
-          <h3 className="t-h6 text-balance-tight transition-colors group-hover:text-brand">{post.title}</h3>
-        </div>
-
-        <div className="flex items-end justify-between gap-4">
-          <time className="t-sm" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
-          <div className="relative aspect-[4/3] w-[100px] shrink-0 overflow-hidden rounded-md bg-mist">
-            <Image
-              src={post.thumbnail}
-              alt=""
-              fill
-              sizes="100px"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-            />
-          </div>
-        </div>
-      </Link>
-    </article>
-  );
+  return <CompactBlogCard post={post} formattedDate={formatDate(post.date)} priority={priority} />;
 }
