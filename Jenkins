@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     environment {
-        COMPOSER_ALLOW_SUPERUSER = '1'
         PROJECT_PATH = '/var/www/AURAL-GRAPHIX'
     }
 
@@ -21,7 +20,8 @@ pipeline {
                         git checkout main
                         git fetch origin
                         git reset --hard origin/main
-                        git clean -fd
+                        # .env.production lives only on the server; keep it.
+                        git clean -fd -e .env.production
                     '''
                 }
             }
@@ -29,16 +29,16 @@ pipeline {
 
         stage('Frontend - Build') {
             steps {
-             {
+                dir("${PROJECT_PATH}") {
                     sh '''
                         set -eux
 
-                        rm -rf node_modules
-                        rm -rf dist
-
                         npm ci
-
                         npm run build
+
+                        test -f out/index.html
+                        find out -type d -exec chmod 755 {} +
+                        find out -type f -exec chmod 644 {} +
                     '''
                 }
             }
