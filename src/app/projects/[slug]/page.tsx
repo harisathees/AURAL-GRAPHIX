@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) return {};
 
   return pageMetadata({
-    title: `${project.title} — ${project.scope}`,
+    title: `${project.title} — Branding Case Study`,
     description: richTextToPlain([{ type: "paragraph", text: project.shortDescription }], 158),
     path: `/projects/${project.slug}`,
     image: project.thumbnail,

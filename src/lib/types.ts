@@ -23,6 +23,7 @@ export interface Project {
 export interface BlogPost {
   slug: string;
   title: string;
+  description: string;
   category: string;
   date: string;
   featured: boolean;

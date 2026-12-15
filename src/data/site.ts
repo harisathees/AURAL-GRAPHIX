@@ -3,7 +3,7 @@ export const site = {
   legalName: "Aural Graphix Creative Agency",
   tagline: "We design brands that move people",
   description:
-    "Aural Graphix is a creative design agency combining strategy, design, and technology to help ambitious brands stand out and create meaningful digital experiences.",
+    "Aural Graphix is a creative agency in Madurai offering brand identity, UI/UX design, web development and digital marketing for businesses.",
   shortDescription: "Crafting digital solutions that move your business forward.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://auralgraphix.com",
   locale: "en_IN",

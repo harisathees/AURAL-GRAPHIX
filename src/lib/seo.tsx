@@ -19,7 +19,7 @@ export function pageMetadata({
   title,
   description,
   path,
-  image = "/opengraph-image",
+  image,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -27,6 +27,10 @@ export function pageMetadata({
   keywords,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
+  const socialImage = image
+    ? { url: absoluteUrl(image), alt: title }
+    : { url: absoluteUrl("/opengraph-image"), alt: site.name, width: 1200, height: 630 };
+
   return {
     title,
     description,
@@ -39,14 +43,14 @@ export function pageMetadata({
       siteName: site.name,
       locale: site.locale,
       type,
-      images: [{ url: absoluteUrl(image), width: 1200, height: 630, alt: title }],
+      images: [socialImage],
       ...(type === "article" ? { publishedTime, modifiedTime, authors } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl(image)],
+      images: [{ url: socialImage.url, alt: socialImage.alt }],
     },
   };
 }

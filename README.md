@@ -76,6 +76,9 @@ Per-route metadata and canonicals, Open Graph + Twitter cards, a generated OG im
 `WebSite`, `ProfessionalService`, `BreadcrumbList`, `FAQPage`, `BlogPosting`
 and `CreativeWork`.
 
+`npm run build` writes `out/sitemap.xml` with page URLs and images from project
+case studies and blog posts. `out/robots.txt` points crawlers to that sitemap.
+
 ## Structure
 
 ```

@@ -43,11 +43,9 @@ export const metadata: Metadata = {
     site.name,
   ],
   category: "Design",
-  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     type: "website",
     locale: site.locale,
-    url: site.url,
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,

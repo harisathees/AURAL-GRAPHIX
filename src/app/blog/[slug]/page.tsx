@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { BlogCard, formatDate } from "@/components/ui/BlogCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { RichText, richTextToPlain } from "@/components/ui/RichText";
+import { RichText } from "@/components/ui/RichText";
 import { posts } from "@/data/blog";
 import { JsonLd, absoluteUrl, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return pageMetadata({
     title: post.title,
-    description: richTextToPlain(post.content, 158),
+    description: post.description,
     path: `/blog/${post.slug}`,
     image: post.thumbnail,
     type: "article",
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: Params) {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline: post.title,
-            description: richTextToPlain(post.content, 200),
+            description: post.description,
             url: absoluteUrl(`/blog/${post.slug}`),
             image: absoluteUrl(post.thumbnail),
             datePublished: new Date(`${post.date}T00:00:00Z`).toISOString(),

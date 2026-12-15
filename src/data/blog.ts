@@ -4,6 +4,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "building-adaptive-ui-for-modern-teams",
     "title": "Building Adaptive UI for Modern Teams",
+    "description": "Build interfaces that adapt to different devices and workflows with flexible layouts, reusable components and closer collaboration across teams.",
     "category": "UI Systems",
     "date": "2026-06-15",
     "featured": false,
@@ -163,6 +164,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "the-future-of-scalable-design-systems-in-2025",
     "title": "The future of scalable design systems in 2026",
+    "description": "Explore how reusable components, clear documentation and shared design decisions help design systems grow with products and teams.",
     "category": "Design",
     "date": "2026-01-02",
     "featured": true,
@@ -294,6 +296,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "why-storytelling-shapes-brand-success",
     "title": "Why storytelling shapes brand success",
+    "description": "See how authentic stories give brands a memorable identity and how typography, colour and imagery help communicate that story.",
     "category": "Branding",
     "date": "2025-12-20",
     "featured": false,
@@ -457,6 +460,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "built-for-high-performance-in-framer",
     "title": "Built for High-Performance in Framer",
+    "description": "Improve Framer performance with reusable components, simpler variants, purposeful animations and less JavaScript.",
     "category": "Development",
     "date": "2025-12-06",
     "featured": false,
@@ -518,6 +522,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "creating-lightning-fast-websites-in-framer",
     "title": "Creating Lightning-Fast Websites in Framer",
+    "description": "Build faster Framer websites with responsive WebP images, streamlined animations and the platform’s built-in performance tools.",
     "category": "Development",
     "date": "2025-11-03",
     "featured": false,
@@ -579,6 +584,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "predictive-analytics-seeing-tomorrow-today",
     "title": "How stories shape digital experiences",
+    "description": "Use brand voice, emotional cues, information flow and visual storytelling to bring a clear narrative to digital product design.",
     "category": "Branding",
     "date": "2025-10-31",
     "featured": false,

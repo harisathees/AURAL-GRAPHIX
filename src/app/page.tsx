@@ -15,7 +15,7 @@ import { site } from "@/data/site";
 import { JsonLd, faqSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${site.name} — ${site.tagline}`,
+  title: "Branding & Web Design Agency in Madurai",
   description: site.description,
   path: "/",
 });
