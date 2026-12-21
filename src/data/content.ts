@@ -4,44 +4,72 @@ export const services = [
   {
     title: "Branding & Identity",
     description:
-      "From concept to prototype, we create user-centered interfaces that balance beauty with performance, ensuring every interaction feels effortless.",
+      "Build a brand that stands out and stays memorable. We specialise in brand strategy, logo design, visual identity and packaging design to create distinctive brands that connect with customers and build trust.",
     tags: ["Identity", "Positioning", "Voice"],
     icon: "branding",
   },
   {
     title: "UI/UX Design",
     description:
-      "Crafting intuitive, user-centered interfaces that blend clarity, beauty, and effortless interaction.",
+      "Design digital experiences users love. We create intuitive UI/UX designs for websites and mobile apps, combining clean interfaces, seamless navigation and user-focused experiences that keep visitors engaged.",
     tags: ["Web", "Product", "App"],
     icon: "design",
   },
   {
     title: "Product Development",
     description:
-      "From discovery and rapid prototyping to full-stack engineering, we build scalable digital products tailored to solve real problems and grow with your users.",
+      "Turn ideas into powerful digital products. From MVP and SaaS development to custom web and mobile applications, we build scalable digital solutions designed to grow with your business.",
     tags: ["MVP", "SaaS", "Mobile & Web"],
     icon: "product",
   },
   {
-    title: "Web Development",
+    title: "Web Design & Development",
     description:
-      "We build fast, scalable, and fully responsive websites that perform beautifully — whether it's a simple portfolio or a full digital platform.",
+      "Websites built to impress and perform. We create responsive, SEO-friendly business websites, portfolios and custom web platforms with modern design, fast performance and seamless user experiences.",
     tags: ["Front - end", "Back - end", "CRM"],
     icon: "code",
   },
   {
     title: "Digital Marketing",
     description:
-      "Data-driven marketing and SEO campaigns designed to expand your reach, acquire loyal customers, and drive measurable revenue growth.",
+      "Get noticed, attract customers and grow online. Our digital marketing services include SEO, social media marketing and search engine marketing to boost visibility, generate quality leads and grow your business.",
     tags: ["SEO", "SMM", "SEM"],
     icon: "marketing",
   },
   {
     title: "Product Security Audit",
     description:
-      "We test your app or website the way a hacker would, find vulnerabilities before attackers do, and deliver a clear report with prioritized fixes.",
+      "Protect your digital products with confidence. Our website and application security audits identify vulnerabilities through security testing and penetration testing, with clear recommendations to strengthen your digital security.",
     tags: ["Security", "Pen Testing", "Compliance"],
     icon: "security",
+  },
+  {
+    title: "Graphic Design",
+    description:
+      "Creative designs that build your brand. We offer professional graphic design services for digital and print media, creating eye-catching visuals that strengthen your brand identity.",
+    tags: ["Branding", "Social Media", "Print"],
+    icon: "palette",
+  },
+  {
+    title: "Package Design",
+    description:
+      "Packaging that attracts and inspires. We create custom product packaging designs that enhance brand appeal, improve product presentation and attract customers.",
+    tags: ["Packaging", "Labels", "Mockups"],
+    icon: "package",
+  },
+  {
+    title: "Logo Design",
+    description:
+      "Logos that make your brand memorable. We design unique and professional logos that reflect your brand identity and build lasting brand recognition.",
+    tags: ["Logo", "Brand Identity", "Typography"],
+    icon: "pen-tool",
+  },
+  {
+    title: "Product Design",
+    description:
+      "Innovative designs that bring ideas to life. We create functional and user-friendly product designs that combine creativity, usability and innovation.",
+    tags: ["UI/UX", "Prototyping", "Product"],
+    icon: "box",
   },
 ] as const;
 

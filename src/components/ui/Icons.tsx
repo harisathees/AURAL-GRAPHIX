@@ -95,6 +95,33 @@ export const ServiceGlyph = ({ name, ...p }: P & { name: string }) => {
          <path d="m9 12 2 2 4-4" {...common} />
        </>
       )} 
+      {name === "palette" && (
+        <>
+          <path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3h-1a2 2 0 0 1 0-4H16a5 5 0 0 0 5-5c0-3.3-3.8-6-9-6z" {...common} />
+          <circle cx="7.5" cy="10" r=".8" fill="currentColor" stroke="none" />
+          <circle cx="9.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+          <circle cx="14" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+        </>
+      )}
+      {name === "package" && (
+        <>
+          <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z" {...common} />
+          <path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.2l8 4.6" {...common} />
+          <path d="m8 14 4 2.2 4-2.2" {...common} />
+        </>
+      )}
+      {name === "pen-tool" && (
+        <>
+          <path d="m12 3 5 5-5 5-5-5z" {...common} />
+          <path d="m7 8-4 4 5 5 4-4M17 8l4 4-5 5-4-4M12 13v8" {...common} />
+        </>
+      )}
+      {name === "box" && (
+        <>
+          <rect x="4" y="5" width="16" height="14" rx="2" {...common} />
+          <path d="m4 9 8 4 8-4M12 13v6M8 7.2l8 4" {...common} />
+        </>
+      )}
     </svg>
   );
 };

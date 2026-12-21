@@ -29,28 +29,23 @@ export function Services() {
     <section id="services" className="section scroll-mt-28">
       <div className="container-x mx-auto max-w-[1060px]">
         {/* =========================================================
-            DESKTOP VIEW (hidden lg:flex)
-            - Restored exactly as before:
-            - Left sticky header & CTA with Reveal animations
-            - Right shell with original card styling & hairline dividers
+            DESKTOP VIEW (hidden lg:block)
+            - Header above the cards
+            - CTA below the cards
+            - Three equal columns arranged into 3 rows plus 1 card
             ========================================================= */}
-        <div className="hidden lg:flex lg:flex-row lg:gap-0">
-          {/* Sticky left column */}
-          <div className="flex flex-col items-start gap-4 pb-6 lg:sticky lg:top-28 lg:h-fit lg:w-1/2 lg:pr-10 lg:pb-10">
+        <div className="hidden lg:block">
+          {/* Section header */}
+          <div className="flex flex-col items-start gap-4 pb-10">
             <Reveal delay={0.1}>
               <PreTitle>What we do</PreTitle>
             </Reveal>
-            <Reveal as="h2" delay={0.2} className="t-h2 text-balance-tight">
-              Services built to drive impact
-            </Reveal>
-
-            <div className="relative mt-2 flex items-center gap-4">
-              <Reveal delay={0.3}>
-                <Button href="/contact-us" variant="brand">
-                  Discuss your ideas
-                </Button>
+            <div className="flex items-end gap-5">
+              <Reveal as="h2" delay={0.2} className="t-h2 text-balance-tight">
+                <span className="block">Services built</span>
+                <span className="block">to drive impact</span>
               </Reveal>
-              <div className="flex flex-col items-center gap-1 pt-6">
+              <div className="mb-1 flex flex-col items-center gap-1 pb-1">
                 <Image
                   src="/assets/arrow-curve.webp"
                   alt=""
@@ -63,31 +58,33 @@ export function Services() {
             </div>
           </div>
 
-          {/* Cards column as originally styled */}
-          <Reveal delay={0.4} className="shell flex flex-col gap-5 lg:w-1/2">
+          {/* Three-card rows, with the final card in a single fourth row */}
+          <Reveal delay={0.4} className="shell grid grid-cols-3 gap-5">
             {services.map((service, i) => (
               <Reveal
                 key={service.title}
                 delay={0.45 + i * 0.05}
                 as="article"
-                className="card flex flex-col gap-5 p-5 transition-shadow duration-500 hover:shadow-[0_18px_40px_-28px_rgb(6_6_18/0.35)]"
+                className="card flex h-full flex-col gap-5 p-5 transition-shadow duration-500 hover:shadow-[0_18px_40px_-28px_rgb(6_6_18/0.35)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="t-h5">{service.title}</h3>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-midnight-10 bg-mist text-brand">
-                    <ServiceGlyph name={service.icon} className="size-5" />
-                  </span>
+                  <FloatingServiceIcon
+                    name={service.icon}
+                    index={i}
+                    shouldReduceMotion={shouldReduceMotion}
+                  />
                 </div>
 
                 <span className="h-px w-full bg-midnight-10" aria-hidden />
 
                 <p className="t-body">{service.description}</p>
 
-                <ul className="flex flex-wrap gap-2">
+                <ul className="mt-auto flex w-full flex-wrap items-end gap-2">
                   {service.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="t-pretitle rounded-full border border-midnight-10 bg-mist px-3 py-2 text-[10px] lg:text-[11px]"
+                      className="t-pretitle shrink-0 whitespace-nowrap text-center rounded-full border border-midnight-10 bg-mist px-2 py-2 text-[9px] lg:px-3 lg:text-[10px]"
                     >
                       {tag}
                     </li>
@@ -96,41 +93,45 @@ export function Services() {
               </Reveal>
             ))}
           </Reveal>
+
+          <div className="mt-7 flex items-center justify-center gap-4">
+            <Reveal delay={0.3}>
+              <Button href="/contact-us" variant="brand">
+                Discuss your ideas
+              </Button>
+            </Reveal>
+          </div>
         </div>
 
         {/* =========================================================
             MOBILE / SMALL SCREENS VIEW (lg:hidden)
             - Sticky stacking cards animation
-            - All 5 cards participate in stack animation
+            - All service cards participate in stack animation
             - 100% solid, fully opaque cards (zero transparency)
             ========================================================= */}
         <div className="lg:hidden flex flex-col gap-10">
           {/* Header */}
           <div className="flex flex-col items-center text-center gap-4">
             <PreTitle>What we do</PreTitle>
-            <h2 className="t-h2 text-balance-tight max-w-[20ch]">
-              Services built to drive impact
+            <h2 className="t-h2 text-balance-tight">
+              <span className="block">Services built</span>
+              <span className="block">to drive impact</span>
             </h2>
+            <div className="flex flex-col items-center gap-1">
+              <Image
+                src="/assets/arrow-curve.webp"
+                alt=""
+                width={36}
+                height={31}
+                className="h-6 w-auto -scale-x-100 opacity-55"
+              />
+              <ScriptText text="Let's get started" className="whitespace-nowrap" />
+            </div>
             <p className="t-medium text-slate max-w-[48ch]">
               We combine strategy, design, and technology to help ambitious brands stand out
               and create memorable digital experiences.
             </p>
 
-            <div className="relative mt-2 flex flex-wrap items-center justify-center gap-3">
-              <Button href="/contact-us" variant="brand">
-                Discuss your ideas
-              </Button>
-              <div className="flex flex-col items-center gap-1 pt-2">
-                <Image
-                  src="/assets/arrow-curve.webp"
-                  alt=""
-                  width={36}
-                  height={31}
-                  className="h-6 w-auto -scale-x-100 opacity-55"
-                />
-                <ScriptText text="Let's get started" className="whitespace-nowrap" />
-              </div>
-            </div>
           </div>
 
           {/* Sticky Stacking Cards Track for Small Screens */}
@@ -149,6 +150,12 @@ export function Services() {
               />
             ))}
           </div>
+
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <Button href="/contact-us" variant="brand">
+              Discuss your ideas
+            </Button>
+          </div>
         </div>
       </div>
     </section>
@@ -161,6 +168,42 @@ interface MobileStackCardProps {
   total: number;
   scrollYProgress: MotionValue<number>;
   shouldReduceMotion: boolean;
+}
+
+function FloatingServiceIcon({
+  name,
+  index,
+  shouldReduceMotion,
+}: {
+  name: string;
+  index: number;
+  shouldReduceMotion: boolean;
+}) {
+  return (
+    <motion.span
+      className="grid size-10 shrink-0 place-items-center rounded-lg border border-midnight-10 bg-mist text-brand will-change-transform"
+      animate={
+        shouldReduceMotion
+          ? undefined
+          : {
+              y: [0, -5, 0],
+              rotate: [0, index % 2 === 0 ? 3 : -3, 0],
+            }
+      }
+      transition={
+        shouldReduceMotion
+          ? undefined
+          : {
+              duration: 2.8 + (index % 4) * 0.35,
+              delay: (index % 5) * 0.12,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }
+      }
+    >
+      <ServiceGlyph name={name} className="size-5" />
+    </motion.span>
+  );
 }
 
 function MobileStackCard({
@@ -208,20 +251,22 @@ function MobileStackCard({
         >
           <div className="flex items-start justify-between gap-4">
             <h3 className="t-h5">{service.title}</h3>
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-midnight-10 bg-mist text-brand">
-              <ServiceGlyph name={service.icon} className="size-5" />
-            </span>
+            <FloatingServiceIcon
+              name={service.icon}
+              index={index}
+              shouldReduceMotion={shouldReduceMotion}
+            />
           </div>
 
           <span className="h-px w-full bg-midnight-10" aria-hidden />
 
           <p className="t-body">{service.description}</p>
 
-          <ul className="flex flex-wrap gap-2">
+          <ul className="mt-auto flex w-full flex-wrap items-end gap-2">
             {service.tags.map((tag) => (
               <li
                 key={tag}
-                className="t-pretitle rounded-full border border-midnight-10 bg-mist px-3 py-2 text-[10px]"
+                className="t-pretitle shrink-0 whitespace-nowrap text-center rounded-full border border-midnight-10 bg-mist px-2 py-2 text-[9px]"
               >
                 {tag}
               </li>
