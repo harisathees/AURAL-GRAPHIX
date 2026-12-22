@@ -134,10 +134,10 @@ export function Services() {
 
           </div>
 
-          {/* Sticky Stacking Cards Track for Small Screens */}
+          {/* Trailing space lets the final service card finish its sticky animation. */}
           <div
             ref={mobileContainerRef}
-            className="relative w-full [--card-offset:10px] [--header-height:64px]"
+            className="relative w-full pb-[10vh] [--card-offset:10px] [--header-height:64px]"
           >
             {services.map((service, index) => (
               <MobileStackCard

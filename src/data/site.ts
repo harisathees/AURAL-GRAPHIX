@@ -35,6 +35,7 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   { label: "Projects", href: "/projects" },
+  { label: "Services", href: "/#services" },
   { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact-us" },
 ] as const;
@@ -44,9 +45,10 @@ export const footerLinks = {
     { label: "Home", href: "/" },
     { label: "About us", href: "/about-us" },
     { label: "Projects", href: "/projects" },
-    { label: "Blog", href: "/blog" },
+    { label: "Services", href: "/#services" },
   ],
   secondary: [
+    { label: "Blog", href: "/blog" },
     { label: "Contact us", href: "/contact-us" },
     { label: "Privacy Policy", href: "/legal-pages/privacy-policy" },
     { label: "Error 404", href: "/404" },
