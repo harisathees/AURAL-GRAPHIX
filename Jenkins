@@ -53,10 +53,42 @@ pipeline {
 
         success {
             echo 'Deployment completed successfully!'
+            script { notifyDeployment('SUCCESS') }
         }
 
         failure {
             echo 'Pipeline failed.'
+            script { notifyDeployment('FAILURE') }
         }
     }
+}
+
+def notifyDeployment(String result) {
+    def deploymentMailbox = 'auralendr@gmail.com'
+    def recipients = deploymentMailbox
+    try {
+        def requestorEmail = emailextrecipients([requestor()])?.trim()
+        if (requestorEmail && !deploymentMailbox.equalsIgnoreCase(requestorEmail)) {
+            recipients += ", ${requestorEmail}"
+        }
+    } catch (InterruptedException interrupted) {
+        throw interrupted
+    } catch (Exception | NoSuchMethodError ignored) {
+        echo 'Could not resolve the build requestor. Sending the deployment email to the deployment mailbox only.'
+    }
+
+    def build = "${env.JOB_NAME} #${env.BUILD_NUMBER}"
+    def console = env.BUILD_URL ? "${env.BUILD_URL}console" : 'Open the build in Jenkins to view the console log.'
+    try {
+        mail to: recipients,
+             subject: "[Aural Graphix] ${result} - ${build}",
+             body: "Deployment ${build} finished with ${result}.\n\n${console}"
+    } catch (InterruptedException interrupted) {
+        throw interrupted
+    } catch (Exception ignored) {
+        // A mail delivery problem must not change the deployment result.
+        echo 'Deployment notification email could not be sent. Check Jenkins SMTP settings and the recipient list.'
+        return
+    }
+    echo 'Deployment notification email sent successfully.'
 }
